@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korva Landscaping — Demo Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== DEMO BADGE ===== */
+.demo-badge {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  background: #2d5a27;
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  border-radius: 2px;
+  z-index: 9999;
+  opacity: 0.85;
+}
+
+/* ===== ROOT ===== */
+:root {
+  --green-deep: #1a3319;
+  --green-mid: #2d5a27;
+  --green-light: #4a7c3f;
+  --green-pale: #8fbc6e;
+  --cream: #fff;
+  --cream-dark: #fff;
+  --tan: #c8b89a;
+  --brown: #6b4e35;
+  --white: #fdfcfa;
+  --black: #111209;
+  --grey: #7a7870;
+  --border: rgba(45, 90, 39, 0.15);
+  font-size: 15px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  overflow-x: hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  padding: 1.4rem 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  transition: background 0.4s, padding 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(245, 240, 232, 0.96);
+  backdrop-filter: blur(12px);
+  padding: 0.9rem 6%;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-decoration: none;
+}
+
+.nav-logo-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1;
+  letter-spacing: .04em;
+}
+
+.nav-logo-sub {
+  font-size: 0.55rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--green-mid); }
+
+.nav-cta {
+  padding: 0.55rem 1.4rem;
+  background: var(--green-mid);
+  color: var(--white) !important;
+  border-radius: 2px;
+  transition: background 0.3s !important;
+}
+
+.nav-cta:hover { background: var(--green-deep) !important; }
+
+.nav-ham {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.nav-ham span {
+  width: 24px;
+  height: 1.5px;
+  background: var(--green-deep);
+  display: block;
+  transition: all 0.3s;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  top: 0; right: -100%;
+  width: 75%;
+  max-width: 360px;
+  height: 100vh;
+  background: var(--white);
+  z-index: 99;
+  padding: 6rem 2rem 2rem;
+  transition: right 0.4s cubic-bezier(.77,0,.175,1);
+  border-left: 1px solid var(--border);
+}
+
+.mobile-menu.open { right: 0; }
+
+.mobile-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.mobile-menu a {
+  font-size: 0.9rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  text-decoration: none;
+  display: block;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 6%;
+  position: relative;
+  overflow: hidden;
+  background: var(--green-deep);
+}
+
+.hero-bg-text {
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(12rem, 22vw, 22rem);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.06);
+  bottom: -5%;
+  right: -2%;
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -.03em;
+  user-select: none;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 2;
+  padding: 8rem 0 6rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(143, 188, 110, 0.4);
+  border-radius: 20px;
+  margin-bottom: 2rem;
+  font-size: 0.62rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--green-pale);
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.3s forwards;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-pale);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 5.2rem);
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -.01em;
+  color: var(--white);
+  margin-bottom: 1.4rem;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.5s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--green-pale);
+}
+
+.hero-sub {
+  font-size: 0.88rem;
+  color: rgba(253, 252, 250, 0.55);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 2.4rem;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.7s forwards;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.9s forwards;
+}
+
+.btn-primary {
+  padding: 0.9rem 2.2rem;
+  background: var(--green-pale);
+  color: var(--green-deep);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn-primary:hover {
+  background: #a5d47f;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  padding: 0.9rem 2.2rem;
+  border: 1px solid rgba(253,252,250,0.25);
+  color: var(--white);
+  font-size: 0.72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: border-color 0.3s;
+}
+
+.btn-outline:hover { border-color: rgba(253,252,250,0.6); }
+
+.hero-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 8rem 0 6rem 3rem;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 1.1s forwards;
+}
+
+/* Hero image placeholder */
+.hero-img-main {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.img-placeholder.garden {
+  background: linear-gradient(135deg, #1e4a18, #2d6b22, #1a3a15);
+}
+
+.img-placeholder.before {
+  background: linear-gradient(135deg, #3a4a2a, #506040);
+  aspect-ratio: 4/3;
+}
+
+.img-placeholder.after {
+  background: linear-gradient(135deg, #2a6020, #4a8830);
+  aspect-ratio: 4/3;
+}
+
+.img-placeholder svg {
+  width: 48px;
+  height: 48px;
+  opacity: 0.35;
+}
+
+.img-placeholder span {
+  color: rgba(255,255,255,0.25);
+}
+
+.hero-img-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hero-img-row .hero-img-main {
+  aspect-ratio: 4/3;
+}
+
+.hero-stat-bar {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  padding: 1rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green-pale);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(253,252,250,0.4);
+  margin-top: 0.2rem;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ===== MARQUEE ===== */
+.marquee-section {
+  padding: 1rem 0;
+  background: var(--green-mid);
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 2.5rem;
+  animation: marqueeRun 22s linear infinite;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+@keyframes marqueeRun {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  font-size: 0.7rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(253,252,250,0.65);
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-shrink: 0;
+}
+
+.marquee-leaf {
+  color: var(--green-pale);
+  font-size: 0.8rem;
+}
+
+/* ===== SHARED SECTION ===== */
+.section {
+  padding: 7rem 6%;
+}
+
+.section-alt { background: var(--white); }
+.section-dark { background: var(--green-deep); }
+
+.label-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.62rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  margin-bottom: 1rem;
+}
+
+.label-tag::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--green-mid);
+}
+
+.label-tag.light { color: var(--green-pale); }
+.label-tag.light::before { background: var(--green-pale); }
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--black);
+  margin-bottom: 1rem;
+}
+
+.section-title.light { color: var(--white); }
+
+.section-title em {
+  font-style: italic;
+  color: var(--green-mid);
+}
+
+.section-title.light em { color: var(--green-pale); }
+
+/* ===== SERVICES ===== */
+.services-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 4rem;
+}
+
+.services-desc {
+  font-size: 0.88rem;
+  color: var(--grey);
+  line-height: 1.7;
+  max-width: 380px;
+  align-self: end;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  transform: translateY(30px);
+  cursor: default;
+}
+
+.service-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+  border-color: var(--green-mid);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(45, 90, 39, 0.12);
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(74, 124, 63, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  font-size: 1.3rem;
+  transition: background 0.3s;
+}
+
+.service-card:hover .service-icon {
+  background: rgba(74, 124, 63, 0.2);
+}
+
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--green-deep);
+  margin-bottom: 0.6rem;
+}
+
+.service-desc {
+  font-size: 0.78rem;
+  color: var(--grey);
+  line-height: 1.6;
+}
+
+.service-corner {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: rgba(45, 90, 39, 0.06);
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.service-card:hover .service-corner {
+  color: rgba(45, 90, 39, 0.1);
+}
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+
+.about-img-tall {
+  grid-row: 1 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.about-img-tall .img-placeholder {
+  height: 400px;
+  background: linear-gradient(160deg, #1e4a18, #3a7030);
+}
+
+.about-img-sm {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.about-img-sm .img-placeholder {
+  height: 190px;
+  background: linear-gradient(160deg, #2d5a27, #4a7c3f);
+}
+
+.about-img-sm:last-child .img-placeholder {
+  background: linear-gradient(160deg, #4a3a20, #7a6040);
+}
+
+.about-text-block p {
+  font-size: 0.88rem;
+  color: var(--grey);
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.value-item {
+  padding: 1.2rem;
+  background: var(--cream);
+  border-radius: 3px;
+  border-left: 2px solid var(--green-mid);
+}
+
+.value-item h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--green-deep);
+  margin-bottom: 0.3rem;
+}
+
+.value-item p {
+  font-size: 0.72rem !important;
+  color: var(--grey);
+  line-height: 1.5;
+  margin-bottom: 0 !important;
+}
+
+/* ===== PROCESS ===== */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: rgba(143, 188, 110, 0.3);
+}
+
+.process-step {
+  padding: 0 1.5rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.process-step.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.step-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--green-pale);
+  border: 3px solid var(--green-deep);
+  margin-bottom: 1.6rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s;
+}
+
+.process-step:hover .step-dot {
+  transform: scale(1.4);
+}
+
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: rgba(143, 188, 110, 0.2);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+
+.step-desc {
+  font-size: 0.76rem;
+  color: rgba(253,252,250,0.5);
+  line-height: 1.6;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.testi-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2rem;
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.testi-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.testi-stars {
+  color: var(--green-mid);
+  font-size: 0.8rem;
+  letter-spacing: .15em;
+  margin-bottom: 1rem;
+}
+
+.testi-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--green-deep);
+  margin-bottom: 1.4rem;
+}
+
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.testi-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-light), var(--green-pale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.testi-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.testi-role {
+  font-size: 0.67rem;
+  color: var(--grey);
+  letter-spacing: .05em;
+}
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  padding: 6rem 6%;
+  background: var(--green-mid);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(143,188,110,0.15) 0%, transparent 70%);
+}
+
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.cta-sub {
+  font-size: 0.88rem;
+  color: rgba(253,252,250,0.6);
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.cta-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  position: relative;
+}
+
+.btn-light {
+  padding: 0.9rem 2.2rem;
+  background: var(--white);
+  color: var(--green-deep);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.btn-outline-light {
+  padding: 0.9rem 2.2rem;
+  border: 1px solid rgba(253,252,250,0.35);
+  color: var(--white);
+  font-size: 0.72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: border-color 0.3s;
+}
+
+.btn-outline-light:hover { border-color: rgba(253,252,250,0.7); }
+
+/* ===== CONTACT ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-info {
+  padding-top: 1rem;
+}
+
+.contact-info p {
+  font-size: 0.88rem;
+  color: var(--grey);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.82rem;
+  color: var(--black);
+}
+
+.contact-detail-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(45, 90, 39, 0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  color: var(--green-mid);
+}
+
+.contact-detail strong {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 0.15rem;
+}
+
+/* Contact Form */
+.contact-form {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  font-size: 0.6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  color: var(--black);
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--green-mid);
+  background: var(--white);
+}
+
+.form-group select { cursor: pointer; }
+.form-group textarea { resize: vertical; min-height: 110px; }
+
+.form-submit {
+  width: 100%;
+  padding: 0.9rem;
+  background: var(--green-mid);
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  margin-top: 0.4rem;
+}
+
+.form-submit:hover {
+  background: var(--green-deep);
+  transform: translateY(-2px);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--black);
+  padding: 4rem 6% 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-brand .footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: .04em;
+  margin-bottom: 0.8rem;
+}
+
+.footer-tagline {
+  font-size: 0.78rem;
+  color: rgba(253,252,250,0.4);
+  line-height: 1.65;
+  max-width: 260px;
+}
+
+.footer-col h4 {
+  font-size: 0.6rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--green-pale);
+  margin-bottom: 1.2rem;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(253,252,250,0.45);
+  text-decoration: none;
+  margin-bottom: 0.6rem;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--white); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: rgba(253,252,250,0.2);
+  letter-spacing: .04em;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.delay-1 { transition-delay: 0.1s !important; }
+.delay-2 { transition-delay: 0.2s !important; }
+.delay-3 { transition-delay: 0.3s !important; }
+.delay-4 { transition-delay: 0.4s !important; }
+.delay-5 { transition-delay: 0.5s !important; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 5rem; }
+  .hero-right { padding: 0 0 4rem; }
+  .services-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .process-steps::before { display: none; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .nav-ham { display: flex; }
+}
+
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .cta-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="demo-badge">Korva Demo Template</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <span class="nav-logo-main">KorvaDemo</span>
+    <span class="nav-logo-sub">Landscaping & Design</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="nav-ham" id="navHam" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Get a Quote</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-text">GREEN</div>
+
+  <div class="hero-left">
+    <div class="hero-badge">Serving [Your City] Since 2012</div>
+    <h1 class="hero-title">
+      Where Every<br>
+      Garden<br>
+      <em>Comes Alive.</em>
+    </h1>
+    <p class="hero-sub">Professional landscaping, garden design, and outdoor maintenance — tailored to your property. We transform ordinary spaces into extraordinary outdoor experiences.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-main">
+      <div class="img-placeholder garden">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span>Project Photo</span>
+      </div>
+    </div>
+    <div class="hero-img-row">
+      <div class="hero-img-main">
+        <div class="img-placeholder before">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>Before</span>
+        </div>
+      </div>
+      <div class="hero-img-main">
+        <div class="img-placeholder after">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>After</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stat-bar">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">12yr</div>
+        <div class="stat-label">Experience</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Garden Design <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Lawn Maintenance <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Irrigation Systems <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Tree Trimming <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Outdoor Lighting <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Hardscaping <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Seasonal Planting <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Fencing & Edging <span class="marquee-leaf">✦</span></div>
+    <!-- duplicate -->
+    <div class="marquee-item">Garden Design <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Lawn Maintenance <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Irrigation Systems <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Tree Trimming <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Outdoor Lighting <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Hardscaping <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Seasonal Planting <span class="marquee-leaf">✦</span></div>
+    <div class="marquee-item">Fencing & Edging <span class="marquee-leaf">✦</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section section-alt" id="services">
+  <div class="services-intro">
+    <div>
+      <p class="label-tag reveal">What We Do</p>
+      <h2 class="section-title reveal delay-1">Services Tailored<br>to Your <em>Outdoor Space.</em></h2>
+    </div>
+    <p class="services-desc reveal">From weekly lawn care to full garden transformations, our team delivers expert landscaping services that keep your property looking its best — every season of the year.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <h3 class="service-name">Garden Design</h3>
+      <p class="service-desc">Custom garden planning and planting that reflects your style and thrives in your local climate. From concept to completion.</p>
+      <div class="service-corner">01</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <h3 class="service-name">Lawn Maintenance</h3>
+      <p class="service-desc">Regular mowing, edging, fertilising and weed control. We keep your lawn lush and healthy on a schedule that suits you.</p>
+      <div class="service-corner">02</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌳</div>
+      <h3 class="service-name">Tree & Hedge Trimming</h3>
+      <p class="service-desc">Expert pruning and shaping to promote healthy growth and maintain the structure and beauty of your trees and hedges.</p>
+      <div class="service-corner">03</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💧</div>
+      <h3 class="service-name">Irrigation Systems</h3>
+      <p class="service-desc">Smart, water-efficient irrigation design, installation, and maintenance. Healthy plants — without the wasted water.</p>
+      <div class="service-corner">04</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪨</div>
+      <h3 class="service-name">Hardscaping</h3>
+      <p class="service-desc">Patios, pathways, retaining walls, and paved areas that extend your living space and add lasting value to your home.</p>
+      <div class="service-corner">05</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💡</div>
+      <h3 class="service-name">Outdoor Lighting</h3>
+      <p class="service-desc">Beautifully placed garden and pathway lighting that enhances ambiance, improves safety, and showcases your landscape at night.</p>
+      <div class="service-corner">06</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-imgs reveal-left">
+      <div class="about-img-tall">
+        <div class="img-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" width="56" height="56" style="opacity:0.3">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/>
+          </svg>
+          <span style="color:rgba(255,255,255,0.25);font-size:0.6rem;letter-spacing:.1em;text-transform:uppercase">Team Photo</span>
+        </div>
+      </div>
+      <div class="about-img-sm">
+        <div class="img-placeholder" style="height:190px;background:linear-gradient(160deg,#2d5a27,#4a7c3f)">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" width="36" height="36" style="opacity:0.3">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/>
+          </svg>
+          <span style="color:rgba(255,255,255,0.25);font-size:0.6rem;letter-spacing:.1em;text-transform:uppercase">Project</span>
+        </div>
+      </div>
+      <div class="about-img-sm">
+        <div class="img-placeholder" style="height:190px;background:linear-gradient(160deg,#4a3a20,#7a6040)">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" width="36" height="36" style="opacity:0.3">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16"/>
+          </svg>
+          <span style="color:rgba(255,255,255,0.25);font-size:0.6rem;letter-spacing:.1em;text-transform:uppercase">Project</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text-block">
+      <p class="label-tag reveal">Our Story</p>
+      <h2 class="section-title reveal delay-1">A Family Business<br>Built on <em>Passion</em><br>for the Outdoors.</h2>
+      <div class="reveal delay-2">
+        <p>[DEMO] was founded in [year] by [Founder Name] with a simple belief: every outdoor space has the potential to be something extraordinary. What started as a one-person lawn care operation has grown into a full-service landscaping company serving hundreds of homeowners across [City/Region].</p>
+        <p>Our team of [X] certified professionals brings the same care and attention to every project — whether it's a weekly mow or a complete garden redesign.</p>
+      </div>
+      <div class="about-values reveal delay-3">
+        <div class="value-item">
+          <h4>Attention to Detail</h4>
+          <p>We treat every property as if it were our own.</p>
+        </div>
+        <div class="value-item">
+          <h4>Reliability First</h4>
+          <p>We show up on time, every time. No excuses.</p>
+        </div>
+        <div class="value-item">
+          <h4>Eco-Conscious</h4>
+          <p>We use sustainable practices and products.</p>
+        </div>
+        <div class="value-item">
+          <h4>Fair Pricing</h4>
+          <p>Transparent quotes with no hidden surprises.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-dark" id="process">
+  <div style="text-align:center;margin-bottom:1rem;">
+    <p class="label-tag light" style="justify-content:center;" class="reveal">How It Works</p>
+    <h2 class="section-title light reveal" style="text-align:center;">Simple. <em>Transparent.</em> Effective.</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <div class="step-num">01</div>
+      <h3 class="step-title">Free Consultation</h3>
+      <p class="step-desc">Contact us and we'll arrange a no-obligation site visit to discuss your vision, needs, and budget.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <div class="step-num">02</div>
+      <h3 class="step-title">Custom Quote</h3>
+      <p class="step-desc">We provide a detailed, transparent quote within 48 hours. No vague estimates. No hidden fees.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <div class="step-num">03</div>
+      <h3 class="step-title">We Get to Work</h3>
+      <p class="step-desc">Our crew arrives on schedule, works efficiently, and leaves your property immaculate.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <div class="step-num">04</div>
+      <h3 class="step-title">Ongoing Care</h3>
+      <p class="step-desc">We offer maintenance plans so your landscape stays beautiful year-round — hands-free for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-alt" id="testimonials">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:1rem;">
+    <div>
+      <p class="label-tag reveal">Reviews</p>
+      <h2 class="section-title reveal delay-1">What Our Clients<br><em>Are Saying.</em></h2>
+    </div>
+    <p class="reveal" style="font-size:0.85rem;color:var(--grey);line-height:1.7;align-self:end;">We let our work — and our clients — do the talking. Here's what some of the homeowners we've worked with have to say about the [DEMO] experience.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Our garden has never looked better. [DEMO] redesigned the entire backyard and the result was beyond what we imagined. Worth every cent."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sarah M.</div>
+          <div class="testi-role">Homeowner, [Suburb]</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Reliable, professional, and they genuinely care about the quality of their work. Our lawn has never been greener. Highly recommend the maintenance plan."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">J</div>
+        <div>
+          <div class="testi-name">James & Linda T.</div>
+          <div class="testi-role">Property Owner, [Suburb]</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"The team arrived on time, communicated clearly, and finished ahead of schedule. The patio and garden path they built look stunning. We've already booked them again."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="testi-name">Robert K.</div>
+          <div class="testi-role">Homeowner, [Suburb]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title">Ready to Transform<br>Your Outdoor Space?</h2>
+  <p class="cta-sub">Get a free, no-obligation quote. We respond within 24 hours.</p>
+  <div class="cta-btns">
+    <a href="#contact" class="btn-light">Get a Free Quote</a>
+    <a href="tel:+10000000000" class="btn-outline-light">📞 Call Us Now</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="label-tag reveal">Contact Us</p>
+      <h2 class="section-title reveal delay-1">Let's Plan<br>Your <em>Dream Garden.</em></h2>
+      <p class="reveal delay-2">Fill in the form and we'll get back to you within 24 hours with a free consultation booking. No pressure, no obligations.</p>
+
+      <div class="contact-detail reveal delay-3">
+        <div class="contact-detail-icon">📍</div>
+        <div>
+          <strong>Location</strong>
+          [Your City], [Province/State]
+        </div>
+      </div>
+      <div class="contact-detail reveal delay-4">
+        <div class="contact-detail-icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          +1 (000) 000-0000
+        </div>
+      </div>
+      <div class="contact-detail reveal delay-5">
+        <div class="contact-detail-icon">✉️</div>
+        <div>
+          <strong>Email</strong>
+          hello@[DEMO].com
+        </div>
+      </div>
+      <div class="contact-detail reveal delay-5">
+        <div class="contact-detail-icon">🕐</div>
+        <div>
+          <strong>Hours</strong>
+          Mon–Fri: 7am – 6pm &nbsp;|&nbsp; Sat: 8am – 2pm
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal-right">
+      <form>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+1 (000) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select>
+            <option value="" disabled selected>Select a service</option>
+            <option>Garden Design</option>
+            <option>Lawn Maintenance</option>
+            <option>Tree & Hedge Trimming</option>
+            <option>Irrigation System</option>
+            <option>Hardscaping</option>
+            <option>Outdoor Lighting</option>
+            <option>Full Property Makeover</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Project</label>
+          <textarea placeholder="Describe your outdoor space, what you'd like done, and any questions you have..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send My Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">[DEMO]</div>
+      <p class="footer-tagline">Professional landscaping and garden design for homeowners who take pride in their outdoor spaces.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Garden Design</a>
+      <a href="#services">Lawn Maintenance</a>
+      <a href="#services">Tree Trimming</a>
+      <a href="#services">Hardscaping</a>
+      <a href="#services">Outdoor Lighting</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#process">Our Process</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Get a Quote</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 [DEMO] Landscaping. All rights reserved.</span>
+    <span>Built by KORVA — Demo Template</span>
+  </div>
+</footer>
+
+<script>
+/* ===== NAV ===== */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ===== MOBILE MENU ===== */
+const ham = document.getElementById('navHam');
+const menu = document.getElementById('mobileMenu');
+
+ham.addEventListener('click', () => {
+  menu.classList.toggle('open');
+  const spans = ham.querySelectorAll('span');
+  const isOpen = menu.classList.contains('open');
+  spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+  spans[1].style.opacity = isOpen ? '0' : '1';
+  spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(6px, -6px)' : '';
+});
+
+menu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    const spans = ham.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '1';
+    spans[2].style.transform = '';
+  });
+});
+
+document.addEventListener('click', e => {
+  if (!ham.contains(e.target) && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+    const spans = ham.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '1';
+    spans[2].style.transform = '';
+  }
+});
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+/* ===== SCROLL REVEAL ===== */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll(
+  '.reveal, .reveal-left, .reveal-right, .service-card, .testi-card, .process-step'
+).forEach(el => obs.observe(el));
+
+/* ===== STAGGER SERVICE CARDS ===== */
+document.querySelectorAll('.service-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.08) + 's';
+});
+
+document.querySelectorAll('.testi-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.1) + 's';
+});
+
+document.querySelectorAll('.process-step').forEach((step, i) => {
+  step.style.transitionDelay = (i * 0.12) + 's';
+});
+
+/* ===== FORM SUBMIT (demo) ===== */
+document.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = '#1a3319';
+  setTimeout(() => {
+    btn.textContent = 'Send My Request →';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+});
+</script>
+</body>
+</html>
